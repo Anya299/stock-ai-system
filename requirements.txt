@@ -1,0 +1,37 @@
+# STOCK AI SYSTEM
+# Python 3.14
+
+# Data processing
+numpy
+pandas
+scipy
+
+# Financial data
+yfinance
+pandas-datareader
+
+# Statistical analysis
+statsmodels
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Sentiment analysis
+nltk
+vaderSentiment
+
+# Visualization
+matplotlib
+plotly
+
+# Dashboard
+streamlit
+
+# News ingestion
+requests
+finnhub-python
+
+# Configuration
+PyYAML
+joblib

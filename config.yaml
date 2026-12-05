@@ -1,0 +1,30 @@
+project:
+  name: stock-ai-system
+  seed: 42
+
+data:
+  universe:
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - NVDA
+    - JPM
+    - TSLA
+    - META
+    - WMT
+    - JNJ
+
+  benchmark: "^GSPC"
+  start_date: "2016-01-01"
+  end_date: "2026-11-30"
+  interval: "1d"
+
+experiment:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  sequence_length: 60
+
+portfolio:
+  risk_free_rate: 0.04
