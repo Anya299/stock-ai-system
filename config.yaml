@@ -1,6 +1,15 @@
+# ==========================================
+# STOCK AI SYSTEM - CENTRAL CONFIGURATION
+# ==========================================
+
 project:
   name: stock-ai-system
+  version: "1.0.0"
   seed: 42
+
+# ==========================================
+# DATA CONFIGURATION
+# ==========================================
 
 data:
   universe:
@@ -16,15 +25,62 @@ data:
     - JNJ
 
   benchmark: "^GSPC"
+
   start_date: "2016-01-01"
   end_date: "2026-11-30"
+
   interval: "1d"
+
+  auto_adjust: true
+
+# ==========================================
+# EXPERIMENT CONFIGURATION
+# ==========================================
 
 experiment:
   train_ratio: 0.70
   validation_ratio: 0.15
   test_ratio: 0.15
+
   sequence_length: 60
+
+  shuffle: false
+
+  random_state: 42
+
+# ==========================================
+# PORTFOLIO CONFIGURATION
+# ==========================================
 
 portfolio:
   risk_free_rate: 0.04
+
+  initial_capital: 100000
+
+  rebalance_frequency: "monthly"
+
+# ==========================================
+# MODEL CONFIGURATION
+# ==========================================
+
+models:
+  machine_learning:
+    enabled: true
+
+  deep_learning:
+    enabled: true
+
+  sentiment:
+    enabled: true
+
+# ==========================================
+# OUTPUT CONFIGURATION
+# ==========================================
+
+output:
+  data_dir: "data"
+  model_dir: "models"
+  report_dir: "reports"
+
+  save_predictions: true
+  save_metrics: true
