@@ -1,0 +1,57 @@
+{
+  "method": "Forecast/risk weights and no-trade threshold selected using validation data only; then applied to walk-forward test predictions.",
+  "validation_start": "2023-08-01",
+  "validation_end": "2025-04-02",
+  "test_start": "2025-04-03",
+  "test_end": "2026-12-03",
+  "sentiment_validation_coverage": 0.0,
+  "sentiment_weight_note": "Sentiment weight fixed at zero because validation contains no observed news sentiment; sentiment is displayed when available but was not tuned.",
+  "weights": {
+    "forecast": 0.8,
+    "sentiment": 0.0,
+    "risk": 0.2
+  },
+  "no_trade_band": 0.56,
+  "validation_tuning_constraints": {
+    "minimum_signal_coverage": 0.2,
+    "maximum_signal_coverage": 0.7,
+    "threshold_search_min": 0.1,
+    "threshold_search_max": 0.95,
+    "threshold_search_step": 0.01
+  },
+  "drift_band": 0.05,
+  "normalizers_fitted_on_validation_only": {
+    "forecast_scale": 0.0008775071464842602,
+    "volatility_bounds": [
+      0.007766486155037114,
+      0.03888207292996741
+    ],
+    "vix_bounds": [
+      12.4399995803833,
+      21.91249990463255
+    ]
+  },
+  "validation_metrics": {
+    "rows": 5028,
+    "active_signals": 1165,
+    "signal_coverage": 0.2317024661893397,
+    "signal_hit_rate": 0.5510729613733906,
+    "buy_and_hold_directional_hit_rate": 0.538782816229117,
+    "strategy_cumulative_return": 0.12394081088014319,
+    "buy_and_hold_cumulative_return": 0.3667191881449663
+  },
+  "test_metrics": {
+    "rows": 5040,
+    "active_signals": 636,
+    "signal_coverage": 0.1261904761904762,
+    "signal_hit_rate": 0.5361635220125787,
+    "buy_and_hold_directional_hit_rate": 0.5265873015873016,
+    "strategy_cumulative_return": 0.10759635995223205,
+    "buy_and_hold_cumulative_return": 0.52359490086365
+  },
+  "test_forecast_source": "walk_forward_prediction",
+  "portfolio_starting_holdings_assumption": "Illustrative equal-weight portfolio; actual holdings were not provided.",
+  "portfolio_target_source": "Phase 9 maximum_sharpe_weight",
+  "initial_capital_assumption": 100000.0,
+  "disclaimer": "Educational research prototype only. Not investment advice. Predictions and backtests do not guarantee future results."
+}

@@ -1,0 +1,35 @@
+{
+  "model": "FeedForwardSequenceMLP",
+  "architecture": "1560 -> 32 -> 16 -> 1",
+  "sequence_length": 60,
+  "feature_count": 26,
+  "optimizer": "Adam",
+  "activation": "ReLU",
+  "seed": 42,
+  "best_epoch": 2,
+  "best_validation_mae": 0.015386932380938054,
+  "test_metrics": {
+    "MAE": 0.01625375513101372,
+    "RMSE": 0.02279572172567588,
+    "R2": -0.17274667036690294,
+    "Directional_accuracy": 0.5108494921514312,
+    "Directional_coverage": 1.0,
+    "MAPE_percent": 303.3278991843232,
+    "Observations": 4332
+  },
+  "zero_return_baseline_metrics": {
+    "MAE": 0.01456751402701341,
+    "RMSE": 0.02106069925893032,
+    "R2": -0.0010207688662171588,
+    "Directional_accuracy": 0.0013850415512465374,
+    "Directional_coverage": 0.0,
+    "MAPE_percent": 100.0,
+    "Observations": 4332
+  },
+  "framework": "scikit-learn MLPRegressor",
+  "limitations": [
+    "Not an LSTM, GRU, BiLSTM or Transformer.",
+    "Single seed; multi-seed ensemble not yet evaluated.",
+    "Training MAE is measured on a training subset."
+  ]
+}

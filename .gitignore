@@ -1,0 +1,68 @@
+﻿# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Testing
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Secrets
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Generated data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Generated models
+models/*
+!models/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local caches and temporary files
+.pip-cache/
+.tmp/
+
+# Virtual environments
+.venv/
+.venv*/
+
+# Environment secrets
+.env
+
+# Local caches
+.cache/
+.pip-cache/
+.tmp/
+
+# Python environments
+.venv/
+.venv*/
+
+# Python generated files
+__pycache__/
+*.pyc
