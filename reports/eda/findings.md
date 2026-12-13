@@ -1,4 +1,4 @@
-﻿# Phase 4 — Exploratory Data Analysis
+# Phase 4 — Exploratory Data Analysis
 
 **Run:** `20261205T145030Z`  
 **Input:** `data/processed/20261205T145030Z/clean_prices.parquet`  
@@ -40,7 +40,7 @@
 - `regime_labels.parquet` labels each date using information available as of that date.
 - Bull/bear: S&P 500 adjusted close relative to its 200-session moving average.
 - High VIX: VIX above its expanding historical 80th percentile, shifted by one session.
-- Regime precedence: high VIX overrides bull/bear; initial sessions without both a valid 200-session benchmark moving average and a lagged VIX threshold are `unclassified` (199 sessions in this run).
+- Regime precedence: high VIX overrides bull/bear; first 60 sessions without a lagged threshold are `unclassified`.
 - `next_session_sp500_log_return` is an outcome column for regime analysis only; it must not be used as a feature at the same date.
 - Decision: use `regime` as an as-of-date backtest segmentation field; independently test regime-conditioned strategy performance and transaction costs.
 
@@ -59,4 +59,3 @@
 - VIX is an index, not a direct forecast of each stock's realized volatility.
 - Regime definitions are research labels, not guaranteed predictive states.
 - This EDA is descriptive; no trading strategy is approved by these results alone.
-

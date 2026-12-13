@@ -1,0 +1,45 @@
+{
+    "sentiment_model": "ProsusAI/finbert",
+    "inference_location": "Google Colab GPU",
+    "inference_rerun_required": false,
+    "original_deduplicated_news_rows": 2540,
+    "finbert_scored_news_rows": 2540,
+    "mapped_news_rows": 1831,
+    "unmapped_news_rows": 709,
+    "ticker_daily_rows": 75,
+    "market_mood_sessions": 1,
+    "unique_tickers": [
+        "AAPL",
+        "AMZN",
+        "CAT",
+        "GOOGL",
+        "JNJ",
+        "JPM",
+        "META",
+        "MSFT",
+        "NVDA",
+        "TSLA",
+        "WMT",
+        "XOM"
+    ],
+    "sentiment_score_definition": "finbert_positive - finbert_negative",
+    "positive_share_definition": "Fraction of articles classified as positive by FinBERT.",
+    "negative_share_definition": "Fraction of articles classified as negative by FinBERT.",
+    "market_mood_rule": "Mean market FinBERT score >= 0.05 is bullish; <= -0.05 is bearish; otherwise neutral.",
+    "timestamp_rule": "News before 16:00 ET on a trading day maps to that session. News at or after 16:00 ET maps to the next available session. Weekends and holidays map to the next available trading session.",
+    "features": [
+        "daily_sentiment",
+        "sentiment_momentum_3d",
+        "news_volume_spike",
+        "news_count",
+        "positive_share",
+        "negative_share"
+    ],
+    "outputs": [
+        "scored_news_finbert.parquet",
+        "mapped_news_finbert.parquet",
+        "daily_ticker_sentiment_finbert.parquet",
+        "market_mood_series_finbert.csv",
+        "feature_panel_with_finbert.parquet"
+    ]
+}

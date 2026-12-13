@@ -1,24 +1,24 @@
-\# AI-Based Stock Market Prediction and Portfolio Optimization System
+# AI-Based Stock Market Prediction and Portfolio Optimization System
 
 
 
-\*\*Final Research Report\*\*  
+**Final Research Report**
 
-\*\*Author:\*\* Ananya S  
+**Author:** Ananya S
 
-\*\*Repository:\*\* Anya299/stock-ai-system  
+**Repository:** Anya299/stock-ai-system
 
-\*\*Deployment:\*\* https://stock-ai-system-ananya.streamlit.app  
+**Deployment:** https://stock-ai-system-ananya.streamlit.app
 
-\*\*Technology:\*\* Python, Machine Learning, Deep Learning, NLP, Portfolio Optimization and Streamlit
-
-
-
-\---
+**Technology:** Python, Machine Learning, Deep Learning, NLP, Portfolio Optimization and Streamlit
 
 
 
-\## Abstract
+---
+
+
+
+## Abstract
 
 
 
@@ -46,15 +46,15 @@ The final system integrates these research components into a Streamlit dashboard
 
 
 
-\*\*Keywords:\*\* Stock Market Prediction, Random Forest, Neural Networks, Sentiment Analysis, Portfolio Optimization, Modern Portfolio Theory, Financial Machine Learning.
+**Keywords:** Stock Market Prediction, Random Forest, Neural Networks, Sentiment Analysis, Portfolio Optimization, Modern Portfolio Theory, Financial Machine Learning.
 
 
 
-\---
+---
 
 
 
-\## 1. Introduction
+## 1. Introduction
 
 
 
@@ -70,7 +70,7 @@ The project is not intended to guarantee returns or replace professional investm
 
 
 
-\### 1.1 Problem Statement
+### 1.1 Problem Statement
 
 
 
@@ -82,25 +82,25 @@ The project addresses this problem by integrating:
 
 
 
-\- Historical market-data ingestion and preprocessing.
+- Historical market-data ingestion and preprocessing.
 
-\- Financial feature engineering.
+- Financial feature engineering.
 
-\- Short-horizon return prediction.
+- Short-horizon return prediction.
 
-\- Classical machine-learning evaluation.
+- Classical machine-learning evaluation.
 
-\- Neural-network experimentation.
+- Neural-network experimentation.
 
-\- Financial-news sentiment analysis.
+- Financial-news sentiment analysis.
 
-\- Portfolio optimization and historical backtesting.
+- Portfolio optimization and historical backtesting.
 
-\- Interactive visualization and recommendation outputs.
+- Interactive visualization and recommendation outputs.
 
 
 
-\### 1.2 Objectives
+### 1.2 Objectives
 
 
 
@@ -122,11 +122,11 @@ The project addresses this problem by integrating:
 
 
 
-\---
+---
 
 
 
-\## 2. System Architecture
+## 2. System Architecture
 
 
 
@@ -134,7 +134,7 @@ The system follows a modular architecture that separates data processing, modell
 
 
 
-\### 2.1 Architecture Overview
+### 2.1 Architecture Overview
 
 
 
@@ -206,7 +206,7 @@ The system follows a modular architecture that separates data processing, modell
 
 
 
-\### 2.2 Main Components
+### 2.2 Main Components
 
 
 
@@ -240,15 +240,15 @@ The implementation uses modular Python source files and stores generated dataset
 
 
 
-\---
+---
 
 
 
-\## 3. Data Collection and Preprocessing
+## 3. Data Collection and Preprocessing
 
 
 
-\### 3.1 Data Collection
+### 3.1 Data Collection
 
 
 
@@ -268,7 +268,7 @@ Financial-news records are separately processed for sentiment analysis and mappe
 
 
 
-\### 3.2 Data Quality
+### 3.2 Data Quality
 
 
 
@@ -276,19 +276,19 @@ The data-quality report records the following results:
 
 
 
-\- Duplicate identifiers removed: 0.
+- Duplicate identifiers removed: 0.
 
-\- Missing ticker values in news records: 100.
+- Missing ticker values in news records: 100.
 
-\- Missing price values in the accepted cleaned price panel: 0.
+- Missing price values in the accepted cleaned price panel: 0.
 
-\- Duplicate output rows in the accepted price panel: 0.
+- Duplicate output rows in the accepted price panel: 0.
 
-\- Invalid OHLC rows in the accepted panel: 0.
+- Invalid OHLC rows in the accepted panel: 0.
 
-\- Unresolved long price gaps: 0.
+- Unresolved long price gaps: 0.
 
-\- Expected calendar coverage: PASS.
+- Expected calendar coverage: PASS.
 
 
 
@@ -300,7 +300,7 @@ These results establish that the reported price-panel cleaning checks passed. Th
 
 
 
-\### 3.3 Chronological Splitting
+### 3.3 Chronological Splitting
 
 
 
@@ -334,11 +334,11 @@ Chronological splitting is used to reduce the risk of future information enterin
 
 
 
-\---
+---
 
 
 
-\## 4. Feature Engineering and Prediction Target
+## 4. Feature Engineering and Prediction Target
 
 
 
@@ -354,7 +354,7 @@ The classical ML feature panel contains 26 features.
 
 
 
-\### 4.1 Prediction Objective
+### 4.1 Prediction Objective
 
 
 
@@ -370,7 +370,7 @@ A return-prediction task is particularly challenging because financial returns a
 
 
 
-\### 4.2 Feature Integrity
+### 4.2 Feature Integrity
 
 
 
@@ -382,27 +382,27 @@ A valid evaluation requires that:
 
 
 
-\- Future observations are not used to construct historical features.
+- Future observations are not used to construct historical features.
 
-\- Training and validation periods remain chronologically separated.
+- Training and validation periods remain chronologically separated.
 
-\- Labels crossing split boundaries are handled appropriately.
+- Labels crossing split boundaries are handled appropriately.
 
-\- Test observations are not used for model selection.
+- Test observations are not used for model selection.
 
-\- Portfolio assumptions are distinguished from observed historical outcomes.
-
-
-
-\---
+- Portfolio assumptions are distinguished from observed historical outcomes.
 
 
 
-\## 5. Classical Machine-Learning Experiments
+---
 
 
 
-\### 5.1 Models Considered
+## 5. Classical Machine-Learning Experiments
+
+
+
+### 5.1 Models Considered
 
 
 
@@ -410,17 +410,17 @@ The classical modelling workflow implemented:
 
 
 
-\- Linear Regression.
+- Linear Regression.
 
-\- Ridge Regression.
+- Ridge Regression.
 
-\- Lasso Regression.
+- Lasso Regression.
 
-\- Random Forest.
+- Random Forest.
 
-\- Support Vector Regression.
+- Support Vector Regression.
 
-\- XGBoost.
+- XGBoost.
 
 
 
@@ -432,11 +432,11 @@ SVR and XGBoost were deferred from the final held-out comparison because of exec
 
 
 
-\### 5.2 Held-Out Test Results
+### 5.2 Held-Out Test Results
 
 
 
-| Model | MAE | RMSE | R² | Directional Accuracy |
+| Model | MAE | RMSE | RÂ² | Directional Accuracy |
 
 |---|---:|---:|---:|---:|
 
@@ -450,7 +450,7 @@ The Random Forest achieved a slightly lower MAE and RMSE than the zero-return ba
 
 
 
-Its R² was positive but small, indicating limited explanatory power.
+Its RÂ² was positive but small, indicating limited explanatory power.
 
 
 
@@ -462,7 +462,7 @@ MAPE is not a suitable primary metric for returns that can be close to zero. The
 
 
 
-\### 5.3 Walk-Forward Evaluation
+### 5.3 Walk-Forward Evaluation
 
 
 
@@ -478,9 +478,9 @@ An expanding-window walk-forward experiment was conducted across seven quarterly
 
 | RMSE | 0.021751 | 0.022037 |
 
-| R² | 0.023744 | -0.002074 |
+| RÂ² | 0.023744 | -0.002074 |
 
-| Directional Accuracy | 53.15% | — |
+| Directional Accuracy | 53.15% | â€” |
 
 
 
@@ -492,11 +492,11 @@ This is a secondary robustness analysis on the same historical test period, not 
 
 
 
-\### 5.4 Statistical Significance
+### 5.4 Statistical Significance
 
 
 
-A Diebold–Mariano comparison was conducted on the static Random Forest predictions.
+A Dieboldâ€“Mariano comparison was conducted on the static Random Forest predictions.
 
 
 
@@ -520,7 +520,7 @@ The two-sided p-value exceeds the conventional 0.05 threshold. Therefore, the ex
 
 
 
-\### 5.5 Feature Importance
+### 5.5 Feature Importance
 
 
 
@@ -536,15 +536,15 @@ Correlated features may share or mask importance. Feature importance should not 
 
 
 
-\---
+---
 
 
 
-\## 6. Neural-Network Experiment
+## 6. Neural-Network Experiment
 
 
 
-\### 6.1 Model
+### 6.1 Model
 
 
 
@@ -556,23 +556,23 @@ The workflow included:
 
 
 
-\- Sequence-window preparation.
+- Sequence-window preparation.
 
-\- Neural-network training using Adam.
+- Neural-network training using Adam.
 
-\- Validation-based early stopping.
+- Validation-based early stopping.
 
-\- Restoration of the best validation checkpoint.
+- Restoration of the best validation checkpoint.
 
-\- Multiple random-seed experiments.
+- Multiple random-seed experiments.
 
-\- Five-seed prediction ensembling.
+- Five-seed prediction ensembling.
 
-\- Common held-out test comparison.
+- Common held-out test comparison.
 
 
 
-\### 6.2 Training Behaviour
+### 6.2 Training Behaviour
 
 
 
@@ -592,7 +592,7 @@ This behaviour indicates that overfitting was a relevant concern.
 
 
 
-\### 6.3 Common Test Comparison
+### 6.3 Common Test Comparison
 
 
 
@@ -600,7 +600,7 @@ The following comparison uses 4,332 common test observations.
 
 
 
-| Model | MAE | RMSE | R² | Directional Accuracy |
+| Model | MAE | RMSE | RÂ² | Directional Accuracy |
 
 |---|---:|---:|---:|---:|
 
@@ -622,7 +622,7 @@ The neural-network experiment therefore demonstrates an implemented deep-learnin
 
 
 
-\### 6.4 Scope and Limitations
+### 6.4 Scope and Limitations
 
 
 
@@ -634,15 +634,15 @@ LSTM, GRU, BiLSTM and Transformer architectures were not completed in the final 
 
 
 
-\---
+---
 
 
 
-\## 7. Financial-News Sentiment Analysis
+## 7. Financial-News Sentiment Analysis
 
 
 
-\### 7.1 Objective
+### 7.1 Objective
 
 
 
@@ -658,7 +658,7 @@ FinBERT was not run because the required model libraries and weights were unavai
 
 
 
-\### 7.2 News Processing
+### 7.2 News Processing
 
 
 
@@ -682,17 +682,17 @@ The system generated ticker-level sentiment indicators, including:
 
 
 
-\- Daily sentiment.
+- Daily sentiment.
 
-\- Three-day sentiment momentum.
+- Three-day sentiment momentum.
 
-\- News-volume spike.
+- News-volume spike.
 
-\- News count.
+- News count.
 
-\- Positive-news share.
+- Positive-news share.
 
-\- Negative-news share.
+- Negative-news share.
 
 
 
@@ -700,7 +700,7 @@ The market-mood summary contained one session, so it should not be treated as a 
 
 
 
-\### 7.3 Timestamp Mapping
+### 7.3 Timestamp Mapping
 
 
 
@@ -712,7 +712,7 @@ News published at or after 16:00 Eastern Time is mapped to the next available se
 
 
 
-\### 7.4 Preliminary Sentiment Experiment
+### 7.4 Preliminary Sentiment Experiment
 
 
 
@@ -730,13 +730,13 @@ The experiment recorded:
 
 
 
-\- 72 test rows.
+- 72 test rows.
 
-\- 6 test sessions.
+- 6 test sessions.
 
-\- MAE improvement of approximately 0.305%.
+- MAE improvement of approximately 0.305%.
 
-\- Directional-accuracy increase of approximately 1.39 percentage points.
+- Directional-accuracy increase of approximately 1.39 percentage points.
 
 
 
@@ -744,15 +744,15 @@ These results are preliminary because the evaluation sample is small. They do no
 
 
 
-\---
+---
 
 
 
-\## 8. Portfolio Optimization and Backtesting
+## 8. Portfolio Optimization and Backtesting
 
 
 
-\### 8.1 Objective
+### 8.1 Objective
 
 
 
@@ -768,7 +768,7 @@ The optimization workflow uses historical return and risk estimates to derive po
 
 
 
-\### 8.2 Historical Performance
+### 8.2 Historical Performance
 
 
 
@@ -796,7 +796,7 @@ The saved portfolio metrics report 450 observations.
 
 
 
-\### 8.3 Interpretation
+### 8.3 Interpretation
 
 
 
@@ -820,7 +820,7 @@ Transaction costs, turnover, liquidity, taxes and the sensitivity of optimizatio
 
 
 
-\### 8.4 Risk and Robustness
+### 8.4 Risk and Robustness
 
 
 
@@ -828,21 +828,21 @@ The project includes additional portfolio-analysis outputs such as:
 
 
 
-\- Efficient frontier.
+- Efficient frontier.
 
-\- Equity curve.
+- Equity curve.
 
-\- Portfolio comparison.
+- Portfolio comparison.
 
-\- Advanced strategy comparison.
+- Advanced strategy comparison.
 
-\- Lookback robustness.
+- Lookback robustness.
 
-\- Monte Carlo portfolio simulations.
+- Monte Carlo portfolio simulations.
 
-\- Regime performance.
+- Regime performance.
 
-\- Sector exposure.
+- Sector exposure.
 
 
 
@@ -850,11 +850,11 @@ These outputs support deeper examination of portfolio behaviour beyond a single 
 
 
 
-\---
+---
 
 
 
-\## 9. Recommendation Engine
+## 9. Recommendation Engine
 
 
 
@@ -874,15 +874,15 @@ A production investment system would require additional controls, including live
 
 
 
-\---
+---
 
 
 
-\## 10. Interactive Dashboard and Deployment
+## 10. Interactive Dashboard and Deployment
 
 
 
-\### 10.1 Dashboard
+### 10.1 Dashboard
 
 
 
@@ -906,7 +906,7 @@ The Streamlit application presents the system's research outputs through seven m
 
 
 
-\### 10.2 Interactive Features
+### 10.2 Interactive Features
 
 
 
@@ -914,27 +914,27 @@ The deployed dashboard includes:
 
 
 
-\- Ticker selection.
+- Ticker selection.
 
-\- Historical analysis controls.
+- Historical analysis controls.
 
-\- One-day prediction display.
+- One-day prediction display.
 
-\- Model-comparison visualizations.
+- Model-comparison visualizations.
 
-\- Portfolio analytics and risk indicators.
+- Portfolio analytics and risk indicators.
 
-\- Sentiment summaries.
+- Sentiment summaries.
 
-\- Recommendation tables.
+- Recommendation tables.
 
-\- What-if signal-weight controls.
+- What-if signal-weight controls.
 
-\- Position-cap controls.
+- Position-cap controls.
 
-\- Risk-free-rate control.
+- Risk-free-rate control.
 
-\- CSV downloads for recommendation and rebalancing outputs.
+- CSV downloads for recommendation and rebalancing outputs.
 
 
 
@@ -942,7 +942,7 @@ The dashboard loads saved research artifacts and does not retrain the models dur
 
 
 
-\### 10.3 Explainability
+### 10.3 Explainability
 
 
 
@@ -958,7 +958,7 @@ The feed-forward MLP does not contain attention layers; therefore, attention map
 
 
 
-\### 10.4 Deployment
+### 10.4 Deployment
 
 
 
@@ -966,7 +966,7 @@ The application is deployed through Streamlit Community Cloud.
 
 
 
-\*\*Live application:\*\*  
+**Live application:**
 
 https://stock-ai-system-ananya.streamlit.app
 
@@ -976,11 +976,11 @@ The deployment provides an accessible interface for reviewing the saved research
 
 
 
-\---
+---
 
 
 
-\## 11. Testing and Software Quality
+## 11. Testing and Software Quality
 
 
 
@@ -992,7 +992,7 @@ The local test suite completed with:
 
 
 
-\*\*75 passed, 2 warnings in 16.03 seconds.\*\*
+**75 passed, 2 warnings in 16.03 seconds.**
 
 
 
@@ -1004,9 +1004,9 @@ The local dependency environment also passed:
 
 
 
-\- `pip check`: No broken requirements found.
+- `pip check`: No broken requirements found.
 
-\- Lockfile comparison: 89 entries, no duplicate normalized package names and no detected version mismatches against the installed environment.
+- Lockfile comparison: 89 entries, no duplicate normalized package names and no detected version mismatches against the installed environment.
 
 
 
@@ -1014,11 +1014,11 @@ These checks establish local test and dependency consistency. They do not by the
 
 
 
-\---
+---
 
 
 
-\## 12. Limitations
+## 12. Limitations
 
 
 
@@ -1026,33 +1026,33 @@ The project has several important limitations.
 
 
 
-1\. \*\*Limited predictive improvement:\*\* Random Forest improvements over the zero-return baseline are small.
+1\. **Limited predictive improvement:** Random Forest improvements over the zero-return baseline are small.
 
-2\. \*\*Statistical uncertainty:\*\* The static Diebold–Mariano test did not establish significant superiority.
+2\. **Statistical uncertainty:** The static Dieboldâ€“Mariano test did not establish significant superiority.
 
-3\. \*\*Neural-network performance:\*\* The MLP and five-seed ensemble did not outperform the Random Forest and zero-return baseline on the common test set.
+3\. **Neural-network performance:** The MLP and five-seed ensemble did not outperform the Random Forest and zero-return baseline on the common test set.
 
-4\. \*\*Incomplete architecture comparison:\*\* LSTM, GRU, BiLSTM and Transformer experiments were not completed.
+4\. **Incomplete architecture comparison:** LSTM, GRU, BiLSTM and Transformer experiments were not completed.
 
-5\. \*\*Sentiment sample size:\*\* The sentiment impact experiment covered only 72 rows across six sessions.
+5\. **Sentiment sample size:** The sentiment impact experiment covered only 72 rows across six sessions.
 
-6\. \*\*Sentiment model:\*\* VADER was used; FinBERT was not evaluated.
+6\. **Sentiment model:** VADER was used; FinBERT was not evaluated.
 
-7\. \*\*Feature importance:\*\* Global feature importance is not causal explanation.
+7\. **Feature importance:** Global feature importance is not causal explanation.
 
-8\. \*\*Backtest assumptions:\*\* Historical portfolio metrics may be sensitive to estimation windows, transaction costs, turnover and market regimes.
+8\. **Backtest assumptions:** Historical portfolio metrics may be sensitive to estimation windows, transaction costs, turnover and market regimes.
 
-9\. \*\*Live prediction uncertainty:\*\* Historical performance does not guarantee future predictive accuracy or investment returns.
+9\. **Live prediction uncertainty:** Historical performance does not guarantee future predictive accuracy or investment returns.
 
-10\. \*\*Reproducibility:\*\* A fresh-clone test and automated CI workflow remain separate release-readiness tasks until completed.
-
-
-
-\---
+10\. **Reproducibility:** A fresh-clone test and automated CI workflow remain separate release-readiness tasks until completed.
 
 
 
-\## 13. Future Work
+---
+
+
+
+## 13. Future Work
 
 
 
@@ -1060,35 +1060,35 @@ Future development can focus on:
 
 
 
-\- FinBERT-based financial-news sentiment evaluation.
+- FinBERT-based financial-news sentiment evaluation.
 
-\- LSTM and GRU time-series architectures.
+- LSTM and GRU time-series architectures.
 
-\- Transformer-based financial forecasting.
+- Transformer-based financial forecasting.
 
-\- Larger and more diverse market universes.
+- Larger and more diverse market universes.
 
-\- More extensive walk-forward and regime-based evaluation.
+- More extensive walk-forward and regime-based evaluation.
 
-\- Transaction-cost and slippage-aware backtesting.
+- Transaction-cost and slippage-aware backtesting.
 
-\- Portfolio constraints based on liquidity and sector exposure.
+- Portfolio constraints based on liquidity and sector exposure.
 
-\- SHAP-based local and global explainability.
+- SHAP-based local and global explainability.
 
-\- Improved data-source monitoring and automated quality checks.
+- Improved data-source monitoring and automated quality checks.
 
-\- Automated CI and clean-environment reproducibility.
+- Automated CI and clean-environment reproducibility.
 
-\- Paper-trading evaluation before any live deployment.
-
-
-
-\---
+- Paper-trading evaluation before any live deployment.
 
 
 
-\## 14. Conclusion
+---
+
+
+
+## 14. Conclusion
 
 
 
@@ -1112,11 +1112,11 @@ The results demonstrate a complete engineering implementation and provide a foun
 
 
 
-\---
+---
 
 
 
-\## Appendix A: Principal Research Artifacts
+## Appendix A: Principal Research Artifacts
 
 
 
@@ -1152,7 +1152,7 @@ The results demonstrate a complete engineering implementation and provide a foun
 
 
 
-\## Appendix B: Reproducibility Notes
+## Appendix B: Reproducibility Notes
 
 
 
@@ -1168,7 +1168,7 @@ A clean-machine installation and fresh-clone execution should be completed befor
 
 
 
-\## Appendix C: Research Integrity
+## Appendix C: Research Integrity
 
 
 
@@ -1181,4 +1181,3 @@ Implemented, evaluated and planned components are distinguished throughout this 
 
 
 No claim is made that the system guarantees profits, predicts markets with certainty or replaces professional investment judgement.
-

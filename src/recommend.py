@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import warnings
 
@@ -358,6 +358,11 @@ def build_rebalance_plan(latest, weights):
         ],
         ["BUY / INCREASE", "SELL / REDUCE"],
         default="NO TRADE"
+    )
+    plan["trade_value"] = np.where(
+        plan["action"] == "NO TRADE",
+        0.0,
+        plan["trade_value"]
     )
     plan["drift_band_exceeded"] = plan["drift_abs"] > DRIFT_BAND
     plan["estimated_target_shares"] = np.where(

@@ -44,14 +44,15 @@ def fetch_vintages(series, token, start, end):
             "file_type": "json",
             "output_type": 3,
             "realtime_start": start,
-            "realtime_end": date.today().isoformat(),
+            "realtime_end": "9999-12-31",
             "observation_start": start,
             "observation_end": end,
             "limit": 100000,
         },
         timeout=60,
     )
-    response.raise_for_status()
+    if not response.ok:
+        raise RuntimeError(f"FRED HTTP {response.status_code} for {series}: {response.text[:1000]}")
     payload = response.json()
 
     if "observations" not in payload:
@@ -140,67 +141,132 @@ def build_monthly_pit(series, observations, sessions):
     return pd.DataFrame(output)
 
 
-def build_treasury(raw_macro, sessions, series):
-    source = raw_macro[["Date", series]].copy()
-    source["Date"] = pd.to_datetime(source["Date"]).dt.normalize()
-    source[series] = pd.to_numeric(source[series], errors="coerce")
-    source = source.dropna(subset=[series]).sort_values("Date")
-    source = source.drop_duplicates("Date", keep="last")
+def fetch_treasury_initial_releases(series, token, start, end):
+    """Fetch initial Treasury releases in one-year FRED vintage windows."""
+    observation_start = (
+        pd.Timestamp(start).normalize() - pd.Timedelta(days=14)
+    )
+    observation_end = pd.Timestamp(end).normalize()
+    cursor = observation_start
+    releases = []
 
-    events = []
-
-    for _, row in source.iterrows():
-        observation_date = row["Date"]
-
-        # Conservative: daily Treasury observations become usable
-        # on the next NYSE session.
-        available_position = int(
-            sessions.searchsorted(observation_date, side="right")
+    while cursor <= observation_end:
+        chunk_end = min(
+            cursor + pd.DateOffset(years=1) - pd.Timedelta(days=1),
+            observation_end,
         )
 
+        response = requests.get(
+            "https://api.stlouisfed.org/fred/series/observations",
+            params={
+                "series_id": series,
+                "api_key": token,
+                "file_type": "json",
+                "output_type": 4,
+                "realtime_start": cursor.strftime("%Y-%m-%d"),
+                "realtime_end": (
+                    "9999-12-31"
+                    if chunk_end >= observation_end
+                    else chunk_end.strftime("%Y-%m-%d")
+                ),
+                "observation_start": observation_start.strftime("%Y-%m-%d"),
+                "observation_end": observation_end.strftime("%Y-%m-%d"),
+                "limit": 100000,
+            },
+            timeout=60,
+        )
+
+        if not response.ok:
+            raise RuntimeError(
+                f"FRED HTTP {response.status_code} for {series}: "
+                f"{response.text[:1000]}"
+            )
+
+        payload = response.json()
+        if "observations" not in payload:
+            raise RuntimeError(f"Unexpected FRED response for {series}")
+
+        for row in payload["observations"]:
+            value = row.get("value")
+            if value in (None, "", "."):
+                continue
+            releases.append((
+                pd.Timestamp(row["date"]).normalize(),
+                pd.Timestamp(row["realtime_start"]).normalize(),
+                float(value),
+            ))
+
+        cursor = chunk_end + pd.Timedelta(days=1)
+
+    unique = {
+        (observation_date, release_date): (
+            observation_date, release_date, value
+        )
+        for observation_date, release_date, value in releases
+    }
+    return sorted(unique.values(), key=lambda x: (x[1], x[0]))
+
+def build_treasury_pit(series, releases, sessions):
+    """Align initial Treasury releases to the next NYSE session."""
+    events = []
+
+    for observation_date, release_date, value in releases:
+        available_position = int(
+            sessions.searchsorted(release_date, side="right")
+        )
         if available_position < len(sessions):
             events.append((
                 available_position,
                 observation_date,
-                float(row[series])
+                release_date,
+                float(value),
             ))
 
-    events.sort(key=lambda item: item[0])
+    events.sort(key=lambda item: (item[0], item[1]))
 
     values = []
     observation_dates = []
-    last_event = None
+    release_dates = []
     event_index = 0
+    latest_event = None
 
     for session_position, session_date in enumerate(sessions):
         while (
             event_index < len(events)
             and events[event_index][0] <= session_position
         ):
-            last_event = events[event_index]
+            candidate = events[event_index]
+            if (
+                latest_event is None
+                or candidate[1] >= latest_event[1]
+            ):
+                latest_event = candidate
             event_index += 1
 
-        if last_event is None:
+        if latest_event is None:
             values.append(np.nan)
             observation_dates.append(pd.NaT)
+            release_dates.append(pd.NaT)
             continue
 
-        available_position, observation_date, value = last_event
+        available_position, observation_date, release_date, value = latest_event
         age = session_position - available_position
 
         if age <= 3:
             values.append(value)
             observation_dates.append(observation_date)
+            release_dates.append(release_date)
         else:
             values.append(np.nan)
             observation_dates.append(pd.NaT)
+            release_dates.append(pd.NaT)
 
     return pd.DataFrame({
         "Date": sessions,
         series: values,
         f"{series}_observation_date": observation_dates,
+        f"{series}_release_date": release_dates,
     })
-
 
 def main():
     token = load_env()
@@ -261,8 +327,16 @@ def main():
 
     for series in TREASURY:
         print("ALIGNING TREASURY SERIES:", series)
-        treasury_frame = build_treasury(raw_macro, sessions, series)
+        releases = fetch_treasury_initial_releases(
+            series,
+            token,
+            start.strftime("%Y-%m-%d"),
+            end.strftime("%Y-%m-%d"),
+        )
+        treasury_frame = build_treasury_pit(series, releases, sessions)
         result = result.merge(treasury_frame, on="Date", how="left")
+        print(series, "initial releases:", len(releases),
+              "| available values:", int(treasury_frame[series].notna().sum()))
 
     result = result.sort_values("Date").reset_index(drop=True)
 
@@ -295,14 +369,13 @@ def main():
         "- Each vintage becomes available on the next NYSE session.",
         "- Each session uses the latest available vintage for each observation.",
         "- The latest available observation is selected; no backfill is used.",
-        "- DGS10 and DGS3MO are shifted to the next NYSE session.",
+        "- DGS10 and DGS3MO use FRED output_type=4 initial-release-only observations.",
+        "- Treasury values become available on the next NYSE session after the FRED initial-release date.",
         "- Treasury values are forward-carried for at most three sessions.",
         "",
         "## Limitations",
         "",
-        "- Treasury historical revisions have not been reconstructed.",
-        "- Treasury values originate from the downloaded FRED series and may",
-        "  reflect revisions made after their original observation dates.",
+        "- Treasury features use initial-release-only values; later revisions are not substituted into historical features.",
         "- Earnings coverage is partial; missing API records do not establish",
         "  that a company had no earnings event.",
         "- This dataset does not establish that every feature is fully",
@@ -322,7 +395,7 @@ def main():
     print("AUDIT:", report_path)
     print("ROWS:", len(result))
     print("COLUMNS:", len(result.columns))
-    print("TREASURY REVISION LIMITATION: DOCUMENTED")
+    print("TREASURY SOURCE: FRED INITIAL-RELEASE-ONLY")
 
 
 if __name__ == "__main__":

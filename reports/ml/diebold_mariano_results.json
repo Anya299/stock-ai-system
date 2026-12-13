@@ -4,9 +4,9 @@
   "stocks_per_date_max": 12,
   "hac_lag": 5,
   "mean_daily_loss_differential": 9.660267754823725e-06,
-  "dm_statistic": 1.2398157796363252,
-  "two_sided_p_value": 0.21573745117445403,
-  "one_sided_p_value": 0.10786872558722702,
+  "dm_statistic": 1.239815779636325,
+  "two_sided_p_value": 0.21573745117445417,
+  "one_sided_p_value": 0.10786872558722709,
   "model_rmse": 0.021816373101679436,
   "baseline_rmse": 0.0220366604336162,
   "interpretation": "Insufficient evidence of a statistically significant difference at the 5% level."

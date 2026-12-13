@@ -9,8 +9,8 @@ Date range: 2015-01-02 to 2026-12-04
 
 - CPIAUCSL: 2943 of 2999 sessions have values.
 - UNRATE: 2955 of 2999 sessions have values.
-- DGS10: 2998 of 2999 sessions have values.
-- DGS3MO: 2998 of 2999 sessions have values.
+- DGS10: 2999 of 2999 sessions have values.
+- DGS3MO: 2999 of 2999 sessions have values.
 
 ## Availability methodology
 
@@ -18,14 +18,13 @@ Date range: 2015-01-02 to 2026-12-04
 - Each vintage becomes available on the next NYSE session.
 - Each session uses the latest available vintage for each observation.
 - The latest available observation is selected; no backfill is used.
-- DGS10 and DGS3MO are shifted to the next NYSE session.
+- DGS10 and DGS3MO use FRED output_type=4 initial-release-only observations.
+- Treasury values become available on the next NYSE session after the FRED initial-release date.
 - Treasury values are forward-carried for at most three sessions.
 
 ## Limitations
 
-- Treasury historical revisions have not been reconstructed.
-- Treasury values originate from the downloaded FRED series and may
-  reflect revisions made after their original observation dates.
+- Treasury features use initial-release-only values; later revisions are not substituted into historical features.
 - Earnings coverage is partial; missing API records do not establish
   that a company had no earnings event.
 - This dataset does not establish that every feature is fully

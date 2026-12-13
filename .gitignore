@@ -66,3 +66,24 @@ Thumbs.db
 # Python generated files
 __pycache__/
 *.pyc
+
+# Temporary backups
+*.bak
+*.backup
+*.before-*
+*.phase*-backup
+*.escaped-backup
+
+# Local backup archives
+backups/
+
+# Local temporary archives
+pipeline_source.zip
+stock-ai-colab.zip
+
+# Additional source backups
+*-backup
+*.pre-vectorized
+*_before_*
+
+*_backup.py
