@@ -1,0 +1,16 @@
+{
+  "model": "FiveSeedMLPEnsemble",
+  "seeds": [
+    11,
+    21,
+    42,
+    84,
+    126
+  ],
+  "observations": 4332,
+  "mae": 0.015079994685947895,
+  "rmse": 0.021647526727332826,
+  "r2": -0.05758202075958252,
+  "directional_accuracy_percent": 50.46168051708217,
+  "mean_prediction_std_across_seeds": 0.007187269162386656
+}

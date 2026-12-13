@@ -1,15 +1,7 @@
-# ==========================================
-# STOCK AI SYSTEM - CENTRAL CONFIGURATION
-# ==========================================
-
 project:
   name: stock-ai-system
   version: "1.0.0"
   seed: 42
-
-# ==========================================
-# DATA CONFIGURATION
-# ==========================================
 
 data:
   universe:
@@ -23,64 +15,93 @@ data:
     - META
     - WMT
     - JNJ
+    - XOM
+    - CAT
 
   benchmark: "^GSPC"
+  volatility_index: "^VIX"
 
-  start_date: "2016-01-01"
-  end_date: "2026-11-30"
+  start_date: "2015-01-01"
+  end_date: "today"
 
   interval: "1d"
+  auto_adjust: false
 
-  auto_adjust: true
+  include_actions: true
 
-# ==========================================
-# EXPERIMENT CONFIGURATION
-# ==========================================
+macro:
+  source: "FRED"
+  series:
+    - DGS10
+    - DGS3MO
+    - CPIAUCSL
+    - UNRATE
+
+news:
+  enabled: true
+  provider: "finnhub"
+  market_category: "general"
+  historical_limit_days: 365
+
+cache:
+  enabled: true
+  price_ttl_hours: 24
+  macro_ttl_hours: 168
+  news_ttl_hours: 24
+
+ingestion:
+  retries: 3
+  initial_retry_delay_seconds: 2
+  output_format: "parquet"
+  immutable_runs: true
 
 experiment:
   train_ratio: 0.70
   validation_ratio: 0.15
   test_ratio: 0.15
-
   sequence_length: 60
-
   shuffle: false
-
   random_state: 42
-
-# ==========================================
-# PORTFOLIO CONFIGURATION
-# ==========================================
 
 portfolio:
   risk_free_rate: 0.04
-
   initial_capital: 100000
-
   rebalance_frequency: "monthly"
-
-# ==========================================
-# MODEL CONFIGURATION
-# ==========================================
 
 models:
   machine_learning:
     enabled: true
-
   deep_learning:
     enabled: true
-
   sentiment:
     enabled: true
-
-# ==========================================
-# OUTPUT CONFIGURATION
-# ==========================================
 
 output:
   data_dir: "data"
   model_dir: "models"
   report_dir: "reports"
-
   save_predictions: true
   save_metrics: true
+# Phase 3: prediction target
+target:
+  name: next_day_adjusted_log_return
+  type: regression
+  price_column: "Adj Close"
+  horizon_sessions: 1
+  formula: "log(AdjClose[t+1] / AdjClose[t])"
+  alignment: "features_at_t_predict_return_from_t_to_t_plus_1"
+  prediction_frequency: "next_nyse_session"
+
+# Phase 10: recommendation engine
+recommendation:
+  initial_weights:
+    forecast: 0.70
+    sentiment: 0.00
+    risk: 0.30
+  min_signal_coverage: 0.20
+  max_signal_coverage: 0.70
+  no_trade_band_min: 0.10
+  no_trade_band_max: 0.95
+  no_trade_band_step: 0.01
+  drift_band: 0.05
+  initial_capital: 100000

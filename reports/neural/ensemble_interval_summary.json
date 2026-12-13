@@ -1,0 +1,11 @@
+{
+  "method": "Symmetric empirical absolute-residual interval",
+  "nominal_coverage_percent": 90.0,
+  "calibration_split": "Validation only",
+  "validation_observations": 4320,
+  "test_observations": 4332,
+  "validation_residual_quantile_radius": 0.030702564865350723,
+  "test_coverage_percent": 88.36565096952909,
+  "average_interval_width": 0.06140512973070145,
+  "warning": "Empirical interval; not a guaranteed calibrated prediction interval."
+}

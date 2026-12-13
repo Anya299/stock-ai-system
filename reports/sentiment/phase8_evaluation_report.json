@@ -1,0 +1,34 @@
+{
+  "experiment": "Phase 8 exploratory sentiment ablation",
+  "sentiment_method": "VADER",
+  "finbert_status": "Not run: model dependencies and weights unavailable",
+  "date_start": "2026-11-09",
+  "date_end": "2026-12-03",
+  "usable_sessions": 18,
+  "train_rows": 132,
+  "test_rows": 72,
+  "test_start": "2026-11-25",
+  "baseline": {
+    "MAE": 0.017318248711012934,
+    "RMSE": 0.02318327345292949,
+    "R2": -0.1098579550370149,
+    "Directional_Accuracy": 0.4444444444444444,
+    "Test_Rows": 72
+  },
+  "with_sentiment": {
+    "MAE": 0.01726537508612845,
+    "RMSE": 0.023069332452852885,
+    "R2": -0.09897531869813214,
+    "Directional_Accuracy": 0.4583333333333333,
+    "Test_Rows": 72
+  },
+  "mae_change": -5.2873624884482856e-05,
+  "directional_accuracy_change_percentage_points": 1.3888888888888895,
+  "interpretation": "Sentiment improved both measured metrics on this exploratory holdout.",
+  "limitations": [
+    "News coverage is limited to a short recent period.",
+    "The test set contains few trading sessions.",
+    "Results are exploratory and not evidence of robust predictive value.",
+    "FinBERT was not evaluated."
+  ]
+}

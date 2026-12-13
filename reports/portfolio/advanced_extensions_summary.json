@@ -1,0 +1,48 @@
+{
+  "phase": 9,
+  "extensions": [
+    "Risk parity",
+    "CVaR at 95 percent",
+    "Black-Litterman with equal-weight proxy prior",
+    "Sector-constrained maximum Sharpe",
+    "Lookback-window robustness"
+  ],
+  "risk_free_rate": 0.04,
+  "asset_cap": 0.3,
+  "sector_cap": 0.4,
+  "black_litterman_prior": "Equal-weight proxy, not market-cap weighted",
+  "black_litterman_view": "Top three trailing-252-session momentum assets outperform bottom three by an assumed 2 percentage points annually.",
+  "cvar_confidence_level": 0.95,
+  "test_start": "2025-02-21",
+  "test_end": "2026-12-04",
+  "validation": {
+    "Risk_Parity": {
+      "weights_sum_to_one": true,
+      "asset_cap_pass": true,
+      "sector_cap_pass": true,
+      "maximum_asset_weight": 0.15425868326201775,
+      "maximum_sector_weight": 0.18970393180836925
+    },
+    "CVaR": {
+      "weights_sum_to_one": true,
+      "asset_cap_pass": true,
+      "sector_cap_pass": true,
+      "maximum_asset_weight": 0.3,
+      "maximum_sector_weight": 0.3
+    },
+    "Black_Litterman": {
+      "weights_sum_to_one": true,
+      "asset_cap_pass": true,
+      "sector_cap_pass": true,
+      "maximum_asset_weight": 0.12646031453440226,
+      "maximum_sector_weight": 0.2500001264359336
+    },
+    "Sector_Constrained_Sharpe": {
+      "weights_sum_to_one": true,
+      "asset_cap_pass": true,
+      "sector_cap_pass": true,
+      "maximum_asset_weight": 0.3,
+      "maximum_sector_weight": 0.31871833156582746
+    }
+  }
+}

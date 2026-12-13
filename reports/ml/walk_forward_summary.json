@@ -1,0 +1,29 @@
+{
+  "retraining_frequency": "Quarterly",
+  "training_strategy": "Expanding window",
+  "tree_count_per_refit": 50,
+  "number_of_quarters": 7,
+  "number_of_predictions": 5040,
+  "model_metrics": {
+    "MAE": 0.014788989162699601,
+    "RMSE": 0.021750924235269656,
+    "R2": 0.023744043002864035,
+    "MAPE_percent": 120.1529048540116,
+    "MAPE_valid_observations": 5033,
+    "Directional_accuracy": 0.531547619047619,
+    "Directional_coverage": 1.0,
+    "Observations": 5040
+  },
+  "baseline_metrics": {
+    "MAE": 0.014937361497826922,
+    "RMSE": 0.0220366604336162,
+    "R2": -0.0020740712286990703,
+    "MAPE_percent": 100.0,
+    "MAPE_valid_observations": 5033,
+    "Directional_accuracy": NaN,
+    "Directional_coverage": 0.0,
+    "Observations": 5040
+  },
+  "mae_improvement_percent": 0.9932968091379852,
+  "leakage_control": "Training observations require Date < refit date and target_date < refit date."
+}

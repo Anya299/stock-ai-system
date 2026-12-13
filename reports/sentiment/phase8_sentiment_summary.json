@@ -1,0 +1,32 @@
+{
+  "news_rows_after_deduplication": 2540,
+  "mapped_news_rows": 1831,
+  "unmapped_news_rows": 709,
+  "ticker_daily_rows": 75,
+  "market_mood_sessions": 1,
+  "tickers": [
+    "AAPL",
+    "AMZN",
+    "CAT",
+    "GOOGL",
+    "JNJ",
+    "JPM",
+    "META",
+    "MSFT",
+    "NVDA",
+    "TSLA",
+    "WMT",
+    "XOM"
+  ],
+  "sentiment_model": "VADER",
+  "finbert_status": "Not run: model weights and libraries unavailable",
+  "features": [
+    "daily_sentiment",
+    "sentiment_momentum_3d",
+    "news_volume_spike",
+    "news_count",
+    "positive_share",
+    "negative_share"
+  ],
+  "timestamp_rule": "News published before 16:00 ET on a trading day maps to that session. News at or after 16:00 ET maps to the next available session. Weekends and holidays map to the next available trading session."
+}

@@ -1,0 +1,2 @@
+MAE_Without_Sentiment,MAE_With_Sentiment,MAE_Change,MAE_Change_Percent,Directional_Accuracy_Without,Directional_Accuracy_With,Directional_Accuracy_Change_Percentage_Points,Test_Rows,Test_Sessions
+0.017318248711012934,0.01726537508612845,-5.2873624884482856e-05,-0.30530584106266895,0.4444444444444444,0.4583333333333333,1.3888888888888895,72,6

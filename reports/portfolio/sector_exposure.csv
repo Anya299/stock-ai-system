@@ -1,0 +1,33 @@
+strategy,sector,weight
+Risk_Parity,Communication Services,0.13401267859067978
+Risk_Parity,Consumer Discretionary,0.11709236344240039
+Risk_Parity,Consumer Staples,0.14202529587699653
+Risk_Parity,Energy,0.09903579513859244
+Risk_Parity,Financials,0.08314670151222855
+Risk_Parity,Healthcare,0.15425868326201775
+Risk_Parity,Industrials,0.08072455036871533
+Risk_Parity,Technology,0.18970393180836925
+CVaR,Communication Services,0.07454919570660466
+CVaR,Consumer Discretionary,0.058278405511733807
+CVaR,Consumer Staples,0.3
+CVaR,Energy,0.1378854716071557
+CVaR,Financials,0.07295748158560211
+CVaR,Healthcare,0.3
+CVaR,Industrials,0.04442688351647577
+CVaR,Technology,0.011902562072427951
+Black_Litterman,Communication Services,0.16666596345873452
+Black_Litterman,Consumer Discretionary,0.12354018253795376
+Black_Litterman,Consumer Staples,0.040206621916312905
+Black_Litterman,Energy,0.0833331651884689
+Black_Litterman,Financials,0.08333405010992029
+Black_Litterman,Healthcare,0.12646031453440226
+Black_Litterman,Industrials,0.12645957581827377
+Black_Litterman,Technology,0.2500001264359336
+Sector_Constrained_Sharpe,Communication Services,2.7001218963601815e-17
+Sector_Constrained_Sharpe,Consumer Discretionary,0.2333201850555217
+Sector_Constrained_Sharpe,Consumer Staples,0.29999999999999993
+Sector_Constrained_Sharpe,Energy,2.7284039313903126e-17
+Sector_Constrained_Sharpe,Financials,0.1238151624131681
+Sector_Constrained_Sharpe,Healthcare,0.0
+Sector_Constrained_Sharpe,Industrials,0.02414632096548301
+Sector_Constrained_Sharpe,Technology,0.31871833156582746
