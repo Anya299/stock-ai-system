@@ -1,46 +1,39 @@
-# STOCK AI SYSTEM
-# Python 3.14
+﻿# Stock AI System — pinned direct dependencies
+# Environment: Python 3.14.1
 
 # Data processing
-numpy
-pandas
-scipy
-
-# Financial data
-yfinance
-pandas-datareader
-
-# Statistical analysis
-statsmodels
-
-# Machine learning
-scikit-learn
-xgboost
-
-# Sentiment analysis
-nltk
-vaderSentiment
-
-# Visualization
-matplotlib
-plotly
-
-# Dashboard
-streamlit
-
-# News ingestion
-requests
-finnhub-python
-
-# Configuration
-PyYAML
-joblib
-# Parquet support
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
 pyarrow==26.0.1
 
-# Exchange calendars
+# Financial data
+yfinance==1.8.0
+pandas-datareader==0.11.1
 pandas-market-calendars==5.7.0
 
-# Testing
+# Statistical analysis
+statsmodels==0.15.0
+
+# Machine learning
+scikit-learn==1.9.1
+xgboost==3.4.1
+
+# Sentiment analysis
+nltk==3.10.4
+vaderSentiment==3.3.2
+
+# Visualization and dashboard
+matplotlib==3.11.2
+plotly==7.2.0
+streamlit==1.68.0
+
+# APIs and configuration
+requests==2.34.2
+finnhub-python==2.4.30
+PyYAML==6.0.4
+joblib==1.6.0
+
+# Testing and data validation
 pytest==9.2.0
 pandera==0.36.0
