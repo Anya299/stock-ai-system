@@ -43,3 +43,4 @@ pandas-market-calendars==5.7.0
 
 # Testing
 pytest==9.2.0
+pandera==0.36.0
